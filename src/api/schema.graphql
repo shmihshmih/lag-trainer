@@ -1,0 +1,48 @@
+type Query {
+  courses: [CourseInfo!]!
+  course(id: ID!): Course
+  words(course: ID!, search: String, topic: String, ids: [ID!], offset: Int = 0, limit: Int = 20): WordPage!
+}
+
+type CourseInfo {
+  id: ID!
+  name: String!
+  nativeName: String!
+  flag: String!
+}
+
+type Course {
+  id: ID!
+  name: String!
+  nativeName: String!
+  locale: String!
+  flag: String!
+  description: String!
+  wordCount: Int!
+  verbCount: Int!
+  topics: [Topic!]!
+  units: [Unit!]!
+  antonyms: [AntonymGroup!]!
+}
+
+type Topic { id: ID!, title: String!, icon: String! }
+type AntonymGroup { id: ID!, title: String!, icon: String!, pairs: [AntonymPair!]! }
+type AntonymPair { id: ID!, first: Pair!, second: Pair!, context: String }
+type Unit { id: ID!, level: String!, title: String!, icon: String!, lessons: [Lesson!]! }
+type Lesson {
+  id: ID!
+  title: String!
+  goal: String!
+  ruleTitle: String!
+  rule: String!
+  examples: [Pair!]!
+  drills: [Drill!]!
+  topic: ID!
+  dialogue: [Pair!]!
+  task: String!
+}
+
+type Pair { text: String!, translation: String! }
+type Drill { prompt: String!, answer: String!, choices: [String!]!, explanation: String! }
+type WordPage { total: Int!, items: [Word!]! }
+type Word { id: ID!, text: String!, translation: String!, pos: String!, topic: String!, rank: Int }

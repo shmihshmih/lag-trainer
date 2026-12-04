@@ -2,6 +2,7 @@ import stats from './generated/tr-stats.json'
 import { turkishUnits } from './turkish-lessons'
 import { turkishAntonyms } from './turkish-antonyms'
 import { starterCourses } from './starters'
+import { englishCourse } from './english-course'
 import { pairs, type Course, type Word } from './types'
 
 const topics = [
@@ -217,4 +218,4 @@ const turkish: Course = {
   },
 }
 
-export const courses = [turkish, ...starterCourses]
+export const courses = [turkish, englishCourse, ...starterCourses]

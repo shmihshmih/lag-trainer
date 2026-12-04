@@ -1,9 +1,15 @@
 import { Bookmark, BookOpen, CheckCircle2, Clock3, Layers3, PencilLine, Play, Sparkles, Target } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import city from '../assets/istanbul.jpg'
+import istanbul from '../assets/istanbul.jpg'
+import london from '../assets/london.jpg'
 import { Flag, ProgressBar } from '../components/ui'
 import { useStudy } from '../study/context'
 import { dailyGoal, dayKey } from '../study/progress'
+
+const covers: Record<string, { image: string; gradient: string; location: string }> = {
+  tr: { image: istanbul, gradient: 'rgba(52, 12, 27, .88), rgba(91, 24, 37, .27) 58%', location: 'İstanbul, Türkiye' },
+  en: { image: london, gradient: 'rgba(18, 19, 38, .92), rgba(37, 31, 57, .33) 63%', location: 'London, United Kingdom' },
+}
 
 export function Dashboard() {
   const { course, progress, base, lessons } = useStudy()
@@ -13,22 +19,29 @@ export function Dashboard() {
   const completed = lessons.filter((lesson) => progress.completed.includes(lesson.id)).length
   const review = Object.values(progress.words).filter((word) => word.box >= 3).length
   const [greeting, otherPhrase] = lessons[0].examples
-  const turkish = course.id === 'tr'
-  const phrase = turkish ? { text: 'Günaydın!', translation: 'Доброе утро!' } : otherPhrase ?? greeting
+  const cover = covers[course.id]
+  const levels = [...new Set(course.units.map(({ level }) => level))]
+  const phrase = course.id === 'tr' ? { text: 'Günaydın!', translation: 'Доброе утро!' } : otherPhrase ?? greeting
 
   return <div className="dashboard">
-    <section className={turkish ? 'hero hero-photo' : 'hero'} style={turkish ? { backgroundImage:
-      `linear-gradient(90deg, rgba(52, 12, 27, .88), rgba(91, 24, 37, .27) 58%, transparent 100%), url("${city}")` } : undefined}>
+    <section className={cover ? 'hero hero-photo' : 'hero'} style={cover ? { backgroundImage:
+      `linear-gradient(90deg, ${cover.gradient}, transparent 100%), url("${cover.image}")` } : undefined}>
       <div className="hero-content">
-        <div className="hero-kicker"><Flag id={course.id} flag={course.flag} /><span>{course.name} · {turkish ? 'A1–A2' : 'Вводный A1'}</span></div>
+        <div className="hero-kicker"><Flag id={course.id} flag={course.flag} />
+          <span>{course.name} · {levels.length > 1 ? levels.join('–') : 'Вводный ' + levels[0]}</span></div>
         <h1 lang={course.id}>{greeting.text}</h1>
         <p>{course.name} в своём темпе. {course.description}</p>
-        <Link className="button button-light" to={next ? base + '/course/' + next.id : base + '/course'}>
-          <Play size={16} fill="currentColor" aria-hidden="true" />
-          {next ? (completed ? 'Продолжить курс' : 'Начать обучение') : 'Открыть курс'}
-        </Link>
+        <div className="hero-actions">
+          <Link className="button button-light" to={next ? base + '/course/' + next.id : base + '/course'}>
+            <Play size={16} fill="currentColor" aria-hidden="true" />
+            {next ? (completed ? 'Продолжить курс' : 'Начать обучение') : 'Открыть курс'}
+          </Link>
+          {course.id === 'en' && <Link className="button button-hero-secondary" to={base + '/handbook'}>
+            <BookOpen size={17} aria-hidden="true" /> Учебник
+          </Link>}
+        </div>
       </div>
-      {turkish && <span className="hero-location" lang="tr">İstanbul, Türkiye</span>}
+      {cover && <span className="hero-location" lang={course.id}>{cover.location}</span>}
     </section>
 
     <div className="dashboard-grid">

@@ -5,6 +5,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { catalogQuery, courseQuery } from './api/queries'
 import { Flag, LoadState } from './components/ui'
+import { handbookLoader } from './data/handbooks'
 import { Antonyms } from './pages/Antonyms'
 import { Dashboard } from './pages/Dashboard'
 import { Dictionary } from './pages/Dictionary'
@@ -104,7 +105,7 @@ function Shell() {
       </Link>
       <nav aria-label="Разделы приложения" className="main-nav">
         <span className="nav-caption">Обучение</span>
-        {navigation.filter(({ path }) => path !== '/handbook' || course.id === 'tr')
+        {navigation.filter(({ path }) => path !== '/handbook' || handbookLoader(course.id))
           .map(({ path, title, icon: Icon }) => <NavLink key={path} to={base + path} end={!path}
           onClick={() => setMobileMenu(false)}><Icon size={19} aria-hidden="true" />{title}</NavLink>)}
       </nav>

@@ -1,19 +1,4 @@
-import type { AntonymGroup } from './types'
-
-function group(id: string, title: string, icon: string, source: string): AntonymGroup {
-  return {
-    id, title, icon,
-    pairs: source.trim().split('\n').map((line) => {
-      const [first, firstTranslation, second, secondTranslation, context] = line.trim().split('|')
-      return {
-        id: first + '/' + second,
-        first: { text: first, translation: firstTranslation },
-        second: { text: second, translation: secondTranslation },
-        context,
-      }
-    }),
-  }
-}
+import { group } from './antonym-group'
 
 export const turkishAntonyms = [
   group('features', 'Признаки и качества', 'sparkles', `

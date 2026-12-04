@@ -210,9 +210,24 @@ describe('study workflow', () => {
     expect(alphabet.getByText('I → ı, İ → i.', { exact: true })).toBeVisible()
   })
 
-  it('offers the Turkish handbook only in the Turkish course', async () => {
+  it('hides the handbook for an introductory course', async () => {
     open('/fr/handbook')
     expect(await screen.findByRole('heading', { name: 'Грамматика' })).toBeVisible()
     expect(screen.queryByRole('link', { name: 'Справочник' })).not.toBeInTheDocument()
+  })
+
+  it('resumes the expanded English course after completing the original opening lesson', async () => {
+    localStorage.setItem(progressKey, JSON.stringify({
+      en: { ...emptyProgress, completed: ['greetings'], saved: ['en-Hello!'] },
+    }))
+    const { user } = open('/en')
+    expect(await screen.findByRole('heading', { name: 'Hello!' })).toBeVisible()
+    expect(screen.getByText('1/24')).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Продолжить курс' })).toHaveAttribute('href', '/en/course/alphabet')
+    await user.click(screen.getByRole('link', { name: 'Учебник' }))
+    expect(await screen.findByRole('heading', { name: 'Справочник по английскому языку' })).toBeVisible()
+    expect(screen.getByRole('table', { name: 'Учебная таблица 12 моделей' })).toBeVisible()
+    expect(screen.getByRole('link', { name: /Wonder · Penguin Readers/ })).toHaveAttribute('href',
+      'https://www.penguinreaders.co.uk/ladybird-books/wonder/')
   })
 })

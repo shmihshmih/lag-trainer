@@ -1,6 +1,7 @@
 import { BookOpen, CheckCircle2, Clock3, MessagesSquare, PencilLine } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Empty, PageTitle, TopicIcon } from '../components/ui'
+import { handbookLoader } from '../data/handbooks'
 import type { Pair } from '../data/types'
 import { useStudy } from '../study/context'
 
@@ -9,7 +10,7 @@ export function CoursePage() {
   return <>
     <div className="dictionary-heading">
       <PageTitle title="Мой курс">{course.name}. {course.description}</PageTitle>
-      {course.id === 'tr' && <Link className="button button-soft" to={base + '/handbook'}>Справочник по турецкому</Link>}
+      {handbookLoader(course.id) && <Link className="button button-soft" to={base + '/handbook'}>Открыть справочник</Link>}
     </div>
     <div className="unit-grid">
       {course.units.map((unit) => {
@@ -72,7 +73,7 @@ export function GrammarPage() {
   return <>
     <div className="dictionary-heading">
       <PageTitle title="Грамматика">Правила, примеры и упражнения к каждому разделу.</PageTitle>
-      {course.id === 'tr' && <Link className="button button-soft" to={base + '/handbook#tenses'}>Таблицы и правила</Link>}
+      {handbookLoader(course.id) && <Link className="button button-soft" to={base + '/handbook#tenses'}>Таблицы и правила</Link>}
     </div>
     <div className="reading-width grammar-list">
       {course.units.map((unit) => <section key={unit.id} className="panel content-panel">

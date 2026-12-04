@@ -1,6 +1,6 @@
 # Lingua
 
-Приложение на русском для самостоятельного изучения языков. Турецкий курс содержит 24 урока в шести разделах с ориентирами A1–A2. Начните со звуков и знакомства, затем переходите к повседневным ситуациям, падежам, временам и связной речи. Вводные модули английского, французского и испанского содержат по два урока.
+Приложение на русском для самостоятельного изучения языков. В турецком и английском курсах по 24 урока A1–A2 в шести разделах с учебными диалогами, справочниками и практикой. Французский и испанский доступны как вводные модули по два урока. Язык меняется в верхней панели.
 
 В турецкой частотной базе 3 600 слов, включая 221 глагол. Уроки дополняют её отобранными фразами. В словаре есть поиск на обоих языках, тематические фильтры, избранное и личные подборки. Доступны карточки, выбор перевода, письмо, грамматика, чтение диалогов и интервальное повторение. Результаты, прогресс и личные словари хранятся в `localStorage` отдельно для каждого курса.
 
@@ -39,6 +39,14 @@ otobüs;автобус
 
 Основные источники по грамматике и написанию приведены в соответствующих главах. [A Student Grammar of Turkish](https://www.cambridge.org/core/books/student-grammar-of-turkish/D0A828262BA02D073DC39FC155874B2B) · [Turkish: An Essential Grammar](https://www.routledge.com/Turkish-An-Essential-Grammar/Gksel-Kerslake/p/book/9780415462693) · [Yedi İklim Türkçe](https://www.yee.org.tr/tr/yayinlar/yedi-iklim-turkce-seti) · [Правила TDK](https://yazim.tdk.gov.tr/content)
 
+## Английский курс и учебник
+
+Выберите **Английский** в верхней панели. Курс открывается по маршруту `/#/en`, а **Учебник** на главной курса ведёт в справочник `/#/en/handbook`. Есть 24 урока A1–A2, 3 600 частотных слов, в том числе 426 глаголов, и 90 пар антонимов. В английском доступны те же карточки, задания по грамматике, письмо, чтение диалогов, интервальное повторение и личные словари.
+
+Учебник объясняет алфавит и чтение, артикли, порядок слов, предлоги, формы глагола и 12 распространённых моделей времени и вида. В нём есть таблицы по лицам, список неправильных глаголов, практические задания с ответами и три текста A1, A2 и B1 с переводом. Правила и типичные формулировки в основном ориентированы на британский английский. [British Council · A1–A2](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2) · [Cambridge Dictionary · IPA](https://dictionary.cambridge.org/help/phonetics.html) · [Raymond Murphy · Essential Grammar in Use](https://shop.cambridge.org/english/product/2700140113)
+
+Раздел **Книги по уровням** содержит ссылки на адаптации и оригиналы, в том числе [Little Women (A1)](https://www.penguinreaders.co.uk/ladybird-books/little-women/), [Wonder (A2)](https://www.penguinreaders.co.uk/ladybird-books/wonder/), [A Tale of Two Cities (B1+)](https://www.penguinreaders.co.uk/ladybird-books/a-tale-of-two-cities/) и [The Adventures of Sherlock Holmes](https://www.gutenberg.org/ebooks/1661).
+
 ## Запуск и проверка
 
 Рекомендуется Node.js 22.
@@ -71,16 +79,23 @@ Vite собирает сайт в `dist/`. Относительные пути �
 - [FrequencyWords, Turkish 2018](https://github.com/hermitdave/FrequencyWords/tree/master/content/2018/tr) by Hermit Dave, частотные данные из OpenSubtitles 2018, CC BY-SA 4.0.
 - [Русский Викисловарь, турецкий раздел](https://ru.wiktionary.org/wiki/Категория:Турецкий_язык), через [выгрузку Kaikki](https://kaikki.org/ruwiktionary/Турецкий/index.html). Русские толкования и категории. Для истории авторов откройте статью слова в Викисловаре. Использован снимок Kaikki от 2 ноября 2026 года.
 - Объединённый файл `src/data/generated/tr-words.json` распространяется по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ru). Из исходников отобраны словарные формы, которым нашёлся русский перевод. Список отсортирован по месту формы в субтитрах. Для глаголов берётся частотность инфинитива. Переводы тематических карточек дополняют эту базу.
+- Английский файл `src/data/generated/en-words.json` также распространяется по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ru). В нём объединены [FrequencyWords, English 2018](https://github.com/hermitdave/FrequencyWords/tree/master/content/2018/en) и [определения английских слов из русского Викисловаря через Kaikki](https://kaikki.org/ruwiktionary/Английский/index.html). Словарные формы отфильтрованы и отсортированы по частотности, а отдельные значения уточнены в тематических карточках.
 - [Материалы Yunus Emre Enstitüsü A1–A2](https://www.yee.org.tr/en/yayinlar/turkce-ogreniyorum-1-ders-kitabi) и [программа Durham University](https://durham.ac.uk/media/durham-university/research-/research-centres/centre-for-foreign-language-study/Turkish_Course-Content-Summary.pdf) использованы как ориентиры для порядка тем. Правила, примеры, диалоги и задания написаны для приложения.
 - Базовые пары антонимов сверены с [материалами по турецкому языку Министерства образования Турции](https://siirt.meb.gov.tr/meb_iys_dosyalar/2020_11/02115424_3.SYnYf.pdf#page=2) и [примерами в сборнике Türk Dil Kurumu](https://tdk.gov.tr/wp-content/uploads/2022/12/1236-2.-Turk-Dil-Bilgisi-Toplantilari-2-Bildiriler.pdf#page=143). Подборка, русские переводы и контексты составлены для приложения.
 - [Панорама Стамбула](src/assets/istanbul.jpg) создана встроенным ImageGen. [Запрос для иллюстрации](#запрос-для-иллюстрации)
+- [Панорама Лондона](src/assets/london.jpg) создана встроенным ImageGen. [Запрос для английской обложки](#запрос-для-английской-обложки)
 
 Приложение содержит готовый словарь. Для его пересборки передайте скрипту два локальных файла, частотный список и выгрузку Kaikki в JSONL.
 
 ```bash
 npm run dictionary:build -- path/to/tr_50k.txt path/to/turkish.jsonl
+npm run dictionary:build:en -- path/to/en_50k.txt path/to/english.jsonl
 ```
 
 ### Запрос для иллюстрации
 
 > Editorial travel photograph for a Turkish language-learning dashboard banner, extremely wide composition. Istanbul at dusk from across the Bosphorus, historical Sultanahmet mosque silhouette and delicate minarets, densely layered old town, subtle waterfront and a small ferry, warm dusty rose and red sunset with cloud texture and pale amber at the horizon, deep burgundy and plum shadows. Skyline and all architectural detail across the middle-right and far right, framed to read on a wide horizontal crop. The entire left third is dark burgundy low-contrast open sky and water, free of landmarks, for an app headline overlay. Premium travel editorial, photographic realism, graceful natural depth. No text, graphics, flags, watermarks, borders, or user interface.
+
+### Запрос для английской обложки
+
+> Editorial travel photograph for a British English language-learning dashboard banner, extremely wide horizontal composition. London viewed across the Thames from the South Bank at dusk, recognisable accurate Palace of Westminster and the authentic Elizabeth Tower on the far right, a subtle suggestion of Westminster Bridge, realistic British city lighting, warm honey gold lights on the architecture, rich deep plum blue and charcoal dusk sky, subdued pink near the horizon. Buildings and visual detail sit in the middle-right and far right of the frame. The left 45 percent is very dark low-contrast open sky and river for a large white UI heading. Premium travel editorial, photographic realism, graceful natural depth. No text, graphics, logos, watermarks, borders, or user interface.

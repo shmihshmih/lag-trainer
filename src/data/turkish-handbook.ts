@@ -1,4 +1,6 @@
-import { pairs, type Pair } from './types'
+import { pairs } from './types'
+import { check, examples, heading, tableFor, text, type HandbookChapter, type HandbookData } from './handbook-model'
+import { handbookVerbs, personalPronouns, tenseColumns } from './turkish-conjugations'
 
 export const handbookSources = {
   alphabet: { title: 'TDK · Звуки, буквы и алфавит', url: 'https://yazim.tdk.gov.tr/content/01-ses-harf-ve-alfabe.html' },
@@ -15,47 +17,10 @@ export const handbookSources = {
   yedi: { title: 'Yunus Emre Enstitüsü · Yedi İklim Türkçe', url: 'https://www.yee.org.tr/tr/yayinlar/yedi-iklim-turkce-seti' },
 }
 
-export type SourceId = keyof typeof handbookSources
+type SourceId = keyof typeof handbookSources
+const table = tableFor('tr')
 
-export type HandbookTable = {
-  caption: string
-  columns: { label: string; language?: 'tr' }[]
-  rows: readonly (readonly string[])[]
-}
-
-export type HandbookBlock =
-  | { kind: 'text'; paragraphs: string[] }
-  | { kind: 'heading'; title: string }
-  | { kind: 'table'; table: HandbookTable }
-  | { kind: 'examples'; examples: Pair[] }
-  | { kind: 'check'; questions: string[]; answers: string[] }
-  | { kind: 'conjugations' }
-
-export type HandbookChapter = {
-  id: string
-  title: string
-  level: string
-  blocks: HandbookBlock[]
-  sources?: SourceId[]
-  lesson?: { id: string; title: string }
-}
-
-const text = (...paragraphs: string[]): HandbookBlock => ({ kind: 'text', paragraphs })
-const heading = (title: string): HandbookBlock => ({ kind: 'heading', title })
-const examples = (source: string): HandbookBlock => ({ kind: 'examples', examples: pairs(source) })
-const table = (caption: string, headers: string[], rows: string, turkish: number[] = []): HandbookBlock => ({
-  kind: 'table',
-  table: {
-    caption,
-    columns: headers.map((label, index) => ({ label, language: turkish.includes(index) ? 'tr' : undefined })),
-    rows: rows.trim().split('\n').map((row) => row.trim().split('|')),
-  },
-})
-const check = (...items: [string, string][]): HandbookBlock => ({
-  kind: 'check', questions: items.map(([question]) => question), answers: items.map(([, answer]) => answer),
-})
-
-export const handbookChapters: HandbookChapter[] = [
+export const handbookChapters: HandbookChapter<SourceId>[] = [
   {
     id: 'alphabet', title: 'Алфавит и произношение', level: 'A1', sources: ['alphabet', 'pronunciation'],
     lesson: { id: 'alphabet', title: 'Алфавит и звуки' },
@@ -581,3 +546,16 @@ export const handbookBooks = [
     ],
   },
 ]
+
+export const turkishHandbook: HandbookData = {
+  title: 'Справочник по турецкому языку',
+  chapters: handbookChapters, books: handbookBooks, readings: handbookReadings, sources: handbookSources,
+  conjugations: { pronouns: personalPronouns, columns: tenseColumns, verbs: handbookVerbs },
+  bibliography: [
+    { ...handbookSources.yedi, note: 'Учебники и рабочие тетради от A1 до C2.' },
+    { ...handbookSources.ketrez, note: 'Грамматика с главами о падежах, времени, наклонении, залоге и придаточных.' },
+    { ...handbookSources.essential, note: 'Справочник по употреблению форм современного турецкого.' },
+    { ...handbookSources.pronunciation, note: 'Образец главы о звуках, гармонии и ударении.' },
+    { title: 'Türk Dil Kurumu · Yazım Kılavuzu', url: 'https://yazim.tdk.gov.tr/content', note: 'Правила написания, алфавит и пунктуация.' },
+  ],
+}

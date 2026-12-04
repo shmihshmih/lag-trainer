@@ -27,27 +27,6 @@ function starter(id: string, name: string, nativeName: string, locale: string, f
 }
 
 export const starterCourses = [
-  starter('en', 'Английский', 'English', 'en-GB', '🇬🇧', [
-    { id: 'greetings', title: 'Знакомство', rule: 'Для представления пригодятся My name is и I’m. Вопрос What’s your name? использует сокращение What is. Hi обычно звучит дружелюбно и нейтрально в неформальной беседе.',
-      vocabulary: `Hello!|Здравствуйте!
-      Good morning!|Доброе утро!
-      My name is Alex.|Меня зовут Алекс.
-      What’s your name?|Как вас зовут?
-      Nice to meet you.|Приятно познакомиться.
-      See you later.|До встречи.`,
-      dialogue: `Hello! My name is Alex. What’s your name?|Здравствуйте! Меня зовут Алекс. Как вас зовут?
-      I’m Sam. Nice to meet you.|Я Сэм. Приятно познакомиться.`, task: 'Представьтесь и спросите имя собеседника.' },
-    { id: 'cafe', title: 'В кафе', rule: 'Could I have …, please? — вежливая просьба. Перед исчисляемым предметом в единственном числе обычно нужен a или an: a coffee, an apple. Перед неисчисляемым water можно поставить some, если вы просите некоторое количество.',
-      vocabulary: `a coffee|чашка кофе
-      a tea|чашка чая
-      some water|немного воды
-      an apple|яблоко
-      The bill, please.|Счёт, пожалуйста.
-      Could I have a coffee, please?|Можно мне кофе, пожалуйста?`,
-      dialogue: `Could I have a coffee, please?|Можно мне кофе, пожалуйста?
-      Of course. Anything else?|Конечно. Что-нибудь ещё?
-      Some water, please.|Немного воды, пожалуйста.`, task: 'Вежливо закажите напиток и попросите счёт.' },
-  ]),
   starter('fr', 'Французский', 'Français', 'fr-FR', '🇫🇷', [
     { id: 'greetings', title: 'Знакомство', rule: 'Bonjour уместно в дневное время, в том числе в магазине. Salut подходит для неформального общения. Чтобы назвать имя, используют Je m’appelle. Для вежливого обращения пригодится vous.',
       vocabulary: `Bonjour !|Здравствуйте!

@@ -134,6 +134,9 @@ svg { flex-shrink: 0; }
 .hero h1 { font-size: clamp(2.85rem, 5vw, 4.65rem); line-height: 1.07; letter-spacing: -.063em; margin: 8px 0 9px; }
 .hero p { color: #fff3f2; font-size: 1rem; max-width: 360px; line-height: 1.55; margin-bottom: 21px; }
 .hero .button { min-height: 44px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.button-hero-secondary { color: white; background: #ffffff19; border-color: #ffffff66; }
+.button-hero-secondary:hover { background: #ffffff2d; }
 .hero-location { position: absolute; bottom: 17px; right: 20px; background: #29131c9e; padding: 5px 8px; border-radius: 6px; font-size: .8rem; }
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 25px 20px; margin-top: 27px; }
 .dashboard-grid section { min-width: 0; }
@@ -325,6 +328,7 @@ svg { flex-shrink: 0; }
 }
 .handbook-toc a:hover, .handbook-toc a[aria-current] { background: var(--rose-bg); color: var(--rose-dark); }
 .handbook-section { scroll-margin-top: 16px; }
+.handbook-section > .button { white-space: normal; text-align: left; }
 .handbook-section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-bottom: 11px; }
 .handbook-section-head h2, .handbook-section-head h3 { margin: 0; }
 .handbook-section h3 { font-size: 1.04rem; letter-spacing: -.015em; }
@@ -353,7 +357,7 @@ svg { flex-shrink: 0; }
 .handbook-source-list { display: flex; gap: 4px 13px; flex-wrap: wrap; font-size: .84rem; margin-top: 10px; }
 .handbook-back { display: none; }
 .handbook-reading { padding: 13px 0 4px; border-top: 1px solid var(--border); }
-.handbook-reading p[lang='tr'] { color: var(--ink); }
+.handbook-reading p[lang] { color: var(--ink); }
 .handbook-glossary { margin: 5px 0 10px; }
 .handbook-glossary div { display: flex; flex-wrap: wrap; gap: 2px 6px; margin: 4px 0; }
 .handbook-glossary dt { font-weight: 800; }

@@ -10,7 +10,9 @@ const pageSize = 20
 const parts: Record<string, string> = {
   noun: 'сущ.', adj: 'прил.', verb: 'глагол', adv: 'наречие', pron: 'местоимение', conj: 'союз',
   intj: 'междометие', num: 'числительное', particle: 'частица', postp: 'послелог', prep: 'предлог', phrase: 'фраза',
+  article: 'артикль', det: 'определитель',
 }
+const verbLabels: Partial<Record<Intl.LDMLPluralRule, string>> = { one: 'глагол', few: 'глагола' }
 
 export function Dictionary() {
   const { course, progress, save, base } = useStudy()
@@ -43,8 +45,8 @@ export function Dictionary() {
 
   return <>
     <div className="dictionary-heading">
-      <PageTitle title="Словарь">{course.id === 'tr'
-        ? `${quantity(course.wordCount)} частотных слов, в том числе ${course.verbCount} глагол, и разговорные фразы.`
+      <PageTitle title="Словарь">{course.verbCount
+        ? `${quantity(course.wordCount)} частотных слов, включая ${quantity(course.verbCount)} ${verbLabels[new Intl.PluralRules('ru').select(course.verbCount)] ?? 'глаголов'}, и разговорные фразы.`
         : 'Слова и фразы вводного курса.'}</PageTitle>
       <div className="dictionary-actions">
         {course.antonyms.length > 0 && <Link className="button button-soft" to={base + '/dictionary/antonyms'}>
@@ -88,8 +90,8 @@ export function Dictionary() {
         </div>
         <ul className="panel word-list">
           {shown.data.items.map((word) => <li key={word.id}>
-            <div className="word-name"><strong lang={course.id}>{course.id === 'tr' && word.rank
-              ? <a className="word-source" href={`https://ru.wiktionary.org/wiki/${encodeURIComponent(word.text)}`}
+            <div className="word-name"><strong lang={course.id}>{word.rank
+              ? <a className="word-source" href={`https://ru.wiktionary.org/wiki/${encodeURIComponent(word.id.slice(course.id.length + 1))}`}
                 title="Статья в Викисловаре" target="_blank" rel="noreferrer">{word.text}</a> : word.text}</strong>
               <span>{customNames.get(word.topic) ?? parts[word.pos] ?? ''}</span></div>
             <p>{word.translation}</p>

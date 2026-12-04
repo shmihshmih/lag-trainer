@@ -1,6 +1,7 @@
 import { Bookmark, CheckCircle2, Flame, Target } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageTitle, ProgressBar } from '../components/ui'
+import { handbookLoader } from '../data/handbooks'
 import { useStudy } from '../study/context'
 import { dailyGoal, dayKey, dueWords, streak } from '../study/progress'
 
@@ -62,7 +63,7 @@ export function Guide() {
       </ol>
       <div className="button-row">
         <Link to={base + '/course'} className="button button-primary">Открыть курс</Link>
-        {course.id === 'tr' && <Link to={base + '/handbook'} className="button button-soft">Открыть справочник</Link>}
+        {handbookLoader(course.id) && <Link to={base + '/handbook'} className="button button-soft">Открыть справочник</Link>}
       </div>
     </section>
     <section className="panel content-panel"><h2>Этапы курса</h2>
@@ -79,7 +80,8 @@ export function Guide() {
         <li>Для списка раскройте <strong>Импортировать список</strong>. Вставьте два столбца из таблицы или выберите CSV, TSV или TXT в UTF-8. Можно начать с заголовка «Слово;Перевод». Нажмите <strong>Импортировать слова</strong>.</li>
         <li>Отдельные записи можно исправить кнопкой с карандашом. Чтобы начать практику, нажмите <strong>Тренировать</strong> или выберите свой словарь в списке тем при запуске упражнения.</li>
       </ol>
-      <pre className="import-example">{'Слово;Перевод\nbilet;билет\ndurak;остановка\notobüs;автобус'}</pre>
+      <pre className="import-example">{course.id === 'en' ? 'Слово;Перевод\nticket;билет\nbus stop;остановка\nbus;автобус'
+        : 'Слово;Перевод\nbilet;билет\ndurak;остановка\notobüs;автобус'}</pre>
       <p>Используйте один разделитель во всём списке. Подойдут табуляция, точка с запятой и запятая. Если разделитель встречается в переводе, возьмите перевод в двойные кавычки. Повторяющиеся слова в одном словаре пропускаются, а сохранённый перевод остаётся прежним.</p>
       <p>Личные словари хранятся в текущем браузере для этого адреса сайта. Сохраните исходные файлы, чтобы перенести слова в другой браузер или после публикации сайта.</p>
       <Link to={base + '/dictionary/mine'} className="button button-primary">Открыть мои словари</Link>
@@ -90,6 +92,14 @@ export function Guide() {
         <li><a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> и <a href="https://kaikki.org/ruwiktionary/Турецкий/index.html">выгрузка Викисловаря от Kaikki</a> · данные словаря <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a></li>
         <li><a href="https://www.yee.org.tr/en/yayinlar/turkce-ogreniyorum-1-ders-kitabi">Yunus Emre Enstitüsü · программа A1–A2</a></li>
         <li><a href="https://durham.ac.uk/media/durham-university/research-/research-centres/centre-for-foreign-language-study/Turkish_Course-Content-Summary.pdf">Durham University · последовательность тем турецкого курса</a></li>
+      </ul>
+    </section>}
+    {course.id === 'en' && <section className="panel content-panel"><h2>Источники</h2>
+      <p>Английские уроки, диалоги и задания составлены для приложения. Частотный словарь использует данные субтитров и русского Викисловаря.</p>
+      <ul className="guide-list">
+        <li><a href="https://github.com/hermitdave/FrequencyWords/tree/master/content/2018/en">FrequencyWords · английские субтитры</a></li>
+        <li><a href="https://kaikki.org/ruwiktionary/Английский/index.html">Английский раздел русского Викисловаря через Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a></li>
+        <li><Link to={base + '/handbook#sources'}>Учебники и источники справочника</Link></li>
       </ul>
     </section>}
   </article>

@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "npm run build && playwright test",
-    "dictionary:build": "node scripts/build-turkish-dictionary.mjs"
+    "dictionary:build": "node scripts/build-frequency-dictionary.mjs tr",
+    "dictionary:build:en": "node scripts/build-frequency-dictionary.mjs en"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.0",

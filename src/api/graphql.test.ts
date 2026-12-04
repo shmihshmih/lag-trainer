@@ -12,7 +12,14 @@ describe('GraphQL data', () => {
     expect(course?.wordCount).toBe(3600)
     expect(course?.antonyms.flatMap(({ pairs }) => pairs)).toHaveLength(116)
     expect(await readCourse('other')).toBeNull()
-    for (const id of ['en', 'fr', 'es']) {
+    const english = await readCourse('en')
+    expect(english?.units.flatMap((unit) => unit.lessons)).toHaveLength(24)
+    expect(english?.wordCount).toBe(3600)
+    expect(english?.antonyms.flatMap(({ pairs }) => pairs)).toHaveLength(90)
+    expect((await readWords('en', { topic: 'food', search: 'яблоко' })).items).toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: 'en-apple', text: 'apple', translation: 'яблоко' })]),
+    )
+    for (const id of ['fr', 'es']) {
       expect((await readCourse(id))?.units[0].lessons).toHaveLength(2)
       expect((await readCourse(id))?.antonyms).toEqual([])
       expect((await readWords(id, {})).total).toBe(12)
